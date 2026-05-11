@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WonderLand</title>
+</head>
+<body>
+    <% success.forEach(msg => { %>
+  <p style="color: rgb(255, 0, 0);"><%= msg %></p>
+<% }) %>
+        <% error.forEach(msg => { %>
+  <p style="color: rgb(255, 0, 0);"><%= msg %></p>
+<% }) %>
+
+    <h3>LogIn here</h3>
+   
+<form method="POST" action="/login">
+    <label for="email">Email</label>
+    <input name="email"
+            type="text"
+            required
+            />
+    <label for="username">Username</label>
+    <input name="username"
+            type="text"
+            required
+            />
+    <label for="password">Password</label>
+    <input name="password"
+            type="password"
+            required
+            />
+    <button>LogIn</button>
+
+</form>
+
+
+
+
+</body>
+</html>
+
+
+

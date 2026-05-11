@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WonderLand</title>
+</head>
+<body>
+
+  <!-- Success Messages -->
+  <% if (success && success.length > 0) { %>
+    <% success.forEach(msg => { %>
+      <p style="color: green;"><%= msg %></p>
+    <% }) %>
+  <% } %>
+
+  <h3><%= listing.title %></h3>
+
+  <!-- Listing Images -->
+  <% if (listing.images && listing.images.length > 0) { %>
+
+  <% for (let i = 0; i < listing.images.length; i++) { %>
+    <img 
+      src="<%= listing.images[i].url %>" 
+      alt="Listing Image"
+      style="width:300px; height:auto; border-radius:10px; margin:10px 0;"
+    >
+  <% } %>
+
+<% } else if (listing.image) { %>
+
+  <img 
+    src="<%= listing.image.url %>" 
+    alt="Listing Image"
+    style="width:300px; height:auto; border-radius:10px; margin:10px 0;"
+  >
+
+<% } %>
+
+
+  <!-- Listing Details -->
+  <ul>
+    <li><%= listing.description %></li>
+    <li>₹ <%= listing.price.toLocaleString("en-IN") %> /-</li>
+    <li><%= listing.location %></li>
+    <li><%= listing.country %></li>
+  </ul>
+
+  <!-- Actions -->
+  <a href="/listings/<%= listing._id %>/edit">Edit your Post</a>
+  <br><br>
+
+  <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+    <button>Delete</button>
+  </form>
+
+  <br>
+
+  <form method="GET" action="/listings">
+    <button>Back</button>
+  </form>
+
+  <br><br>
+
+  <!-- Reviews Section -->
+  <div>
+    <h4>Leave a Review</h4>
+
+    <form action="/listings/<%= listing._id %>/reviews" method="POST">
+      <label for="rating">Rating</label>
+      <input 
+        type="range" 
+        min="1" 
+        max="10" 
+        id="rating" 
+        name="review[rating]" 
+        required
+      >
+
+      <br><br>
+
+      <label for="comment">Comment</label>
+      <textarea 
+        name="review[comment]" 
+        id="comment" 
+        cols="30" 
+        rows="5" 
+        required
+      ></textarea>
+
+      <br><br>
+
+      <button>Submit</button>
+    </form>
+
+    <hr>
+
+    <h3>All Reviews</h3>
+
+    <ul>
+      <% if (listing.reviews && listing.reviews.length > 0) { %>
+        <% for (let review of listing.reviews) { %>
+          <li style="margin-bottom:15px;">
+            <strong><%= review.author.username %></strong><br>
+            <%= review.rating %> Stars<br>
+            <%= review.comment %>
+
+            <form 
+              method="POST" 
+              action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+            >
+              <button>Delete</button>
+            </form>
+          </li>
+        <% } %>
+      <% } else { %>
+        <p>No reviews yet.</p>
+      <% } %>
+    </ul>
+
+  </div>
+
+</body>
+
+</html>

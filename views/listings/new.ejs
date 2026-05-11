@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WonderLand</title>
+</head>
+<body>
+
+  <h3>Create a New Listing</h3>
+
+  <form 
+    method="POST" 
+    action="/listings" 
+    enctype="multipart/form-data"
+  >
+
+    <!-- Title -->
+    <input 
+      name="listing[title]" 
+      placeholder="Title" 
+      type="text" 
+      required
+    />
+    <br><br>
+
+    <!-- Description -->
+    <textarea 
+      name="listing[description]" 
+      placeholder="Description" 
+      required
+    ></textarea>
+    <br><br>
+
+    <!-- Upload Images -->
+    <label for="image">Upload Images</label><br>
+    <input 
+      id="image"
+      name="image" 
+      type="file" 
+      multiple 
+      required
+      accept="image/*"
+    />
+    <br><br>
+
+    <!-- Price -->
+    <input 
+      name="listing[price]" 
+      placeholder="Enter Price" 
+      type="number" 
+      required
+    />
+    <br><br>
+
+    <!-- Country -->
+    <input 
+      name="listing[country]" 
+      placeholder="Enter Country" 
+      type="text" 
+      required
+    />
+    <br><br>
+
+    <!-- Location -->
+    <input 
+      name="listing[location]" 
+      placeholder="Enter Location" 
+      type="text" 
+      required
+    />
+    <br><br>
+
+    <button>Create Listing</button>
+
+  </form>
+
+</body>
+
+</html>
+
+

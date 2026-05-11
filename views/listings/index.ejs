@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WonderLand</title>
+</head>
+<body>
+  <!-- Success Flash Messages -->
+<% if (success && success.length > 0) { %>
+  <% success.forEach(msg => { %>
+    <p style="color: green;"><%= msg %></p>
+  <% }) %>
+<% } %>
+
+<h3>All Listings</h3>
+
+<!-- Auth Buttons -->
+<% if (!currUser) { %>
+  <div>
+    <form method="POST" action="/login">
+      <button>Log In</button>
+    </form>
+
+    <form action="/signup" method="GET">
+      <button>Sign Up</button>
+    </form>
+  </div>
+<% } %>
+
+<% if (currUser) { %>
+  <div>
+    <h2>User Name : <%= currUser.username %></h2>
+    <form action="/logout" method="GET">
+      <button>Logout</button>
+    </form>
+  </div>
+<% } %>
+
+<hr>
+
+<!-- Listings -->
+<ul>
+  <% for (let listing of allListings) { %>
+    <li style="margin-bottom: 30px;">
+      
+      <h4>
+        <a href="/listings/<%= listing._id %>">
+          <%= listing.title %>
+        </a>
+      </h4>
+
+      <% if (listing.images && listing.images.length > 0) { %>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <% listing.images.forEach(img => { %>
+            <img
+              src="<%= img.url %>"
+              alt="Listing Image"
+              style="width:200px; height:auto; border-radius:10px;"
+            >
+          <% }) %>
+        </div>
+      <% } %>
+
+    </li>
+  <% } %>
+</ul>
+
+<hr>
+
+<!-- Create Listing -->
+<form method="GET" action="/listings/new">
+  <button>Create New Listing</button>
+</form>
+
+</body>
+</html>
+
+
+
